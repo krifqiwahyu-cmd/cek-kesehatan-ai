@@ -1,0 +1,155 @@
+<!-- =========================================
+index.html
+========================================= -->
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        Website Cek Kesehatan AI
+    </title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        Website Cek Kesehatan Berbasis AI
+    </h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="nama"
+            placeholder="Nama"
+            required>
+
+        <input
+            type="number"
+            name="umur"
+            placeholder="Umur"
+            required>
+
+        <input
+            type="number"
+            step="0.1"
+            name="tinggi"
+            placeholder="Tinggi Badan (cm)"
+            required>
+
+        <input
+            type="number"
+            step="0.1"
+            name="berat"
+            placeholder="Berat Badan (kg)"
+            required>
+
+        <select
+            name="olahraga"
+            required>
+
+            <option value="">
+                Frekuensi Olahraga
+            </option>
+
+            <option value="Jarang">
+                Jarang
+            </option>
+
+            <option value="Kadang">
+                Kadang
+            </option>
+
+            <option value="Rutin">
+                Rutin
+            </option>
+
+        </select>
+
+        <!-- INPUT KELUHAN -->
+
+        <textarea
+            name="keluhan"
+            placeholder="Masukkan keluhan (contoh: pusing, demam, lelah)"
+            required></textarea>
+
+        <button type="submit">
+
+            Cek Sekarang
+
+        </button>
+
+    </form>
+
+    <!-- HASIL -->
+
+    {% if hasil %}
+
+    <div class="hasil">
+
+        <h2>
+            Hasil Pemeriksaan
+        </h2>
+
+        <p>
+            <b>Nama:</b>
+            {{ hasil.nama }}
+        </p>
+
+        <p>
+            <b>Umur:</b>
+            {{ hasil.umur }} tahun
+        </p>
+
+        <p>
+            <b>Nilai IMT:</b>
+            {{ hasil.imt }}
+        </p>
+
+        <p>
+            <b>Kategori:</b>
+            {{ hasil.kategori }}
+        </p>
+
+        <p>
+            <b>Frekuensi Olahraga:</b>
+            {{ hasil.olahraga }}
+        </p>
+
+        <p>
+            <b>Keluhan:</b>
+            {{ hasil.keluhan }}
+        </p>
+
+        <!-- AI BOX -->
+
+        <div class="ai-box">
+
+            <h3>
+                AI Health Assistant
+            </h3>
+
+            <p>
+                {{ hasil.saran_ai }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

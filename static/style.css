@@ -1,0 +1,148 @@
+/* =========================================
+style.css
+========================================= */
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background:
+    linear-gradient(to right, #6dd5ed, #2193b0);
+
+    background-attachment: fixed;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+.container {
+
+    width: 500px;
+
+    margin: 40px auto;
+
+    background: rgba(255,255,255,0.95);
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow:
+    0px 4px 10px rgba(0,0,0,0.2);
+}
+
+h1 {
+
+    text-align: center;
+
+    font-size: 24px;
+
+    margin-bottom: 20px;
+}
+
+form input,
+form select,
+form textarea,
+form button {
+
+    width: 100%;
+
+    padding: 10px;
+
+    margin: 8px 0;
+
+    border-radius: 5px;
+
+    border: 1px solid #ccc;
+
+    box-sizing: border-box;
+}
+
+textarea {
+
+    resize: none;
+
+    height: 90px;
+}
+
+button {
+
+    background: #2193b0;
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+button:hover {
+
+    background: #176b87;
+}
+
+.hasil {
+
+    margin-top: 20px;
+
+    background: #f4f4f4;
+
+    padding: 15px;
+
+    border-radius: 8px;
+}
+
+/* BOX AI */
+
+.ai-box {
+
+    margin-top: 20px;
+
+    background: #e8f7ff;
+
+    border-left: 5px solid #2193b0;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    animation: muncul 0.5s ease;
+}
+
+.ai-box h3 {
+
+    margin-top: 0;
+
+    color: #176b87;
+}
+
+.ai-box p {
+
+    white-space: pre-line;
+
+    line-height: 1.7;
+}
+
+/* ANIMASI */
+
+@keyframes muncul {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
